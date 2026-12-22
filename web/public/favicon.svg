@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#041D31" />
+      <stop offset="55%" stop-color="#062A44" />
+      <stop offset="100%" stop-color="#0C3E63" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)" />
+  <!-- Subtle outer brand orbit -->
+  <circle cx="32" cy="32" r="24" stroke="#63B3ED" stroke-opacity="0.22" stroke-width="1.2" />
+  <!-- Official OPERA BIO segmented orbital O -->
+  <path
+    d="M 32 13 A 19 19 0 1 0 51 32"
+    stroke="#FFFFFF"
+    stroke-width="5.2"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 38.2 14.1 A 19 19 0 0 1 49.9 25.8"
+    stroke="#63B3ED"
+    stroke-width="5.2"
+    stroke-linecap="round"
+  />
+</svg>
