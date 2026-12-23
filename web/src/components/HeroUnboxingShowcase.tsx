@@ -355,7 +355,7 @@ export const HeroUnboxingShowcase: React.FC<HeroUnboxingShowcaseProps> = ({
   };
 
   return (
-    <div id="overview" className="relative overflow-hidden">
+    <div className="relative overflow-hidden">
       {/* ============================================================
           ACT 1 — 100VH FULL-BLEED MORPHING CLINICAL STAGE
           Inspired by Ref 1 (Sip Theory) + Ref 2 (Crocs) + Ref 3 (Smash)

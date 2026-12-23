@@ -71,13 +71,15 @@ export const Navbar: React.FC<NavbarProps> = ({
     { href: '#contact', label: t.nav.contact },
   ];
 
+  const isLightBar = scrolled || solid;
+
   return (
     <motion.header
       initial={false}
       animate={{ y: hidden ? '-105%' : '0%' }}
       transition={{ duration: 0.38, ease: SURGICAL_EASE }}
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-400 ${
-        scrolled || solid
+        isLightBar
           ? 'border-b border-[#062A44]/10 bg-white/95 py-3 backdrop-blur-2xl shadow-[0_12px_36px_-18px_rgba(4,29,49,0.16)]'
           : 'border-b border-transparent bg-transparent py-5'
       }`}
@@ -88,7 +90,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           aria-label="OperaBio Home"
           className="shrink-0 transition-transform duration-300 hover:scale-[1.02] focus:outline-none"
         >
-          <OperaLogo variant="light" />
+          <OperaLogo variant={isLightBar ? 'light' : 'dark'} />
         </a>
 
         {/* Minimal Luxury Desktop Nav */}
@@ -97,10 +99,18 @@ export const Navbar: React.FC<NavbarProps> = ({
             <a
               key={item.href}
               href={item.href}
-              className="group relative py-1 text-[13px] font-medium tracking-[0.02em] text-[#062A44]/80 transition-colors duration-200 hover:text-[#062A44]"
+              className={`group relative py-1 text-[13px] font-medium tracking-[0.02em] transition-colors duration-200 ${
+                isLightBar
+                  ? 'text-[#062A44]/80 hover:text-[#062A44]'
+                  : 'text-white/85 hover:text-white'
+              }`}
             >
               {item.label}
-              <span className="absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-left scale-x-0 bg-[#1C6BA0] transition-transform duration-300 ease-out group-hover:scale-x-100" />
+              <span
+                className={`absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100 ${
+                  isLightBar ? 'bg-[#1C6BA0]' : 'bg-[#63B3ED]'
+                }`}
+              />
             </a>
           ))}
         </nav>
@@ -109,7 +119,11 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           {/* Language Switcher EN / KO / ES */}
           <div
-            className="relative flex items-center rounded-full border border-[#062A44]/12 bg-white/75 p-0.5 backdrop-blur-md"
+            className={`relative flex items-center rounded-full border p-0.5 backdrop-blur-md transition-colors ${
+              isLightBar
+                ? 'border-[#062A44]/12 bg-white/75'
+                : 'border-white/20 bg-white/10'
+            }`}
             role="group"
             aria-label="Language selector"
           >
@@ -121,14 +135,22 @@ export const Navbar: React.FC<NavbarProps> = ({
                   type="button"
                   onClick={() => onLocaleChange(item.code)}
                   className={`relative z-10 rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider transition-colors sm:text-[11px] ${
-                    active ? 'text-white' : 'text-[#062A44]/70 hover:text-[#062A44]'
+                    active
+                      ? isLightBar
+                        ? 'text-white'
+                        : 'text-[#041D31]'
+                      : isLightBar
+                      ? 'text-[#062A44]/70 hover:text-[#062A44]'
+                      : 'text-white/80 hover:text-white'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="activeLocalePill"
                       transition={{ duration: 0.32, ease: SURGICAL_EASE }}
-                      className="absolute inset-0 -z-10 rounded-full bg-[#062A44]"
+                      className={`absolute inset-0 -z-10 rounded-full ${
+                        isLightBar ? 'bg-[#062A44]' : 'bg-white'
+                      }`}
                     />
                   )}
                   {item.label}

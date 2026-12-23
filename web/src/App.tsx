@@ -6,6 +6,7 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { Navbar } from './components/Navbar';
+import { HeroBrandCover } from './components/HeroBrandCover';
 import { HeroUnboxingShowcase } from './components/HeroUnboxingShowcase';
 import { OemPipeline } from './components/OemPipeline';
 import { CatalogSection } from './components/CatalogSection';
@@ -204,15 +205,20 @@ export function App() {
         />
       ) : (
         <>
+          {/* EDITORIAL KOREAN CAMPAIGN HERO COVER */}
+          <HeroBrandCover locale={locale} />
+
           {/* FULL-WIDTH FRAMELESS 3D HERO -> SCROLL TRANSITION INTO OEM & PORTFOLIO */}
-          <HeroUnboxingShowcase
-            t={t}
-            locale={locale}
-            isFlagshipSelected={selectedIds.includes('botulax')}
-            onToggleFlagshipQuote={() => toggleProduct('botulax')}
-            onOpenFlagshipPage={() => openProductPage('botulax')}
-            onSelectCategory={jumpToCategory}
-          />
+          <div id="showcase">
+            <HeroUnboxingShowcase
+              t={t}
+              locale={locale}
+              isFlagshipSelected={selectedIds.includes('botulax')}
+              onToggleFlagshipQuote={() => toggleProduct('botulax')}
+              onOpenFlagshipPage={() => openProductPage('botulax')}
+              onSelectCategory={jumpToCategory}
+            />
+          </div>
 
           {/* 4 CORE THERAPEUTIC MODALITIES — Horizontal Editorial Strip (Ref 2 inspired) */}
           <section className="relative overflow-hidden surface-pearl py-24 text-petrol-950 lg:py-28">
