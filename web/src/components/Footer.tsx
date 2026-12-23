@@ -37,6 +37,7 @@ export const Footer: React.FC<FooterProps> = ({ t }) => {
     { href: '#oem', label: t.nav.oem },
     { href: '#catalog', label: t.nav.catalog },
     { href: '#regulatory', label: t.nav.regulatory },
+    { href: '#/logistics', label: 'Shipment Studio' },
     { href: '#contact', label: t.nav.contact },
   ];
 

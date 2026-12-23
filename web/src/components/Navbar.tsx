@@ -67,6 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { href: '#oem', label: t.nav.oem },
     { href: '#catalog', label: t.nav.catalog },
     { href: '#regulatory', label: t.nav.regulatory },
+    { href: '#/logistics', label: 'Logistics' },
     { href: '#contact', label: t.nav.contact },
   ];
 

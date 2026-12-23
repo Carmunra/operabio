@@ -11,6 +11,7 @@ import { OemPipeline } from './components/OemPipeline';
 import { CatalogSection } from './components/CatalogSection';
 import { GlobalOperationsMap } from './components/GlobalOperationsMap';
 import { ProductDetailPage } from './components/ProductDetailPage';
+import { ShipmentStudioPage } from './components/ShipmentStudioPage';
 import { QuoteDrawer } from './components/QuoteDrawer';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
@@ -38,6 +39,11 @@ function getProductIdFromHash(): string | null {
   return match ? match[1] : null;
 }
 
+function isLogisticsHash(): boolean {
+  const hash = window.location.hash.toLowerCase();
+  return hash === '#/logistics' || hash.startsWith('#/logistics/');
+}
+
 export function App() {
   const [locale, setLocale] = useState<Locale>('en');
   const [activeCategory, setActiveCategory] = useState<ProductCategory | 'all'>('all');
@@ -47,9 +53,15 @@ export function App() {
   const [activeProductId, setActiveProductId] = useState<string | null>(() =>
     getProductIdFromHash()
   );
+  const [isLogisticsPage, setIsLogisticsPage] = useState<boolean>(() =>
+    isLogisticsHash()
+  );
 
   useEffect(() => {
-    const onHashChange = () => setActiveProductId(getProductIdFromHash());
+    const onHashChange = () => {
+      setActiveProductId(getProductIdFromHash());
+      setIsLogisticsPage(isLogisticsHash());
+    };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
@@ -81,10 +93,12 @@ export function App() {
       if (!hash || hash.startsWith('#/')) return;
 
       e.preventDefault();
-      const leavingProductPage = window.location.hash.startsWith('#/product/');
-      if (leavingProductPage) {
+      const leavingSubPage =
+        window.location.hash.startsWith('#/product/') || isLogisticsHash();
+      if (leavingSubPage) {
         window.location.hash = hash;
         setActiveProductId(null);
+        setIsLogisticsPage(false);
       }
 
       const scrollNow = () => {
@@ -98,7 +112,7 @@ export function App() {
         }
       };
 
-      if (leavingProductPage) {
+      if (leavingSubPage) {
         window.setTimeout(scrollNow, 80);
       } else {
         scrollNow();
@@ -158,6 +172,12 @@ export function App() {
     ? products.find((p) => p.id === activeProductId) || null
     : null;
 
+  const goHomeFromLogistics = () => {
+    window.location.hash = '#top';
+    setIsLogisticsPage(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div id="top" className="min-h-screen bg-obsidian-900 text-white">
       <Navbar
@@ -166,10 +186,12 @@ export function App() {
         onLocaleChange={setLocale}
         quoteCount={selectedIds.length}
         onOpenDrawer={() => setDrawerOpen(true)}
-        solid={Boolean(activeProduct)}
+        solid={Boolean(activeProduct) || isLogisticsPage}
       />
 
-      {activeProduct ? (
+      {isLogisticsPage ? (
+        <ShipmentStudioPage onBackHome={goHomeFromLogistics} />
+      ) : activeProduct ? (
         <ProductDetailPage
           product={activeProduct}
           t={t}
