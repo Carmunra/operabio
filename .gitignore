@@ -9,6 +9,10 @@ web/recordings/
 .agents/
 references/
 
+# Internal strategy docs & separate local prototypes (do not publish to public repo)
+docs/
+novamed-redesign/
+
 # OS & editor files
 .DS_Store
 Thumbs.db
